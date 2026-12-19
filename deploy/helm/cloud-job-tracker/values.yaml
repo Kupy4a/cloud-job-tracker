@@ -1,0 +1,43 @@
+# Default values for a local kind cluster. Terraform (infra/app) overrides the secrets and the image.
+
+image:
+  repository: cloud-job-tracker-api
+  tag: dev
+  # The local image is loaded into kind with `kind load docker-image`, so never pull it.
+  pullPolicy: IfNotPresent
+
+replicaCount: 2
+
+api:
+  environment: production
+  # Comma-separated browser origins allowed by CORS.
+  corsOrigins: "http://cjt.localtest.me:8088"
+  port: 8080
+  resources:
+    requests: { cpu: 100m, memory: 128Mi }
+    limits: { cpu: 500m, memory: 256Mi }
+
+# Secret values. Leave empty to use `existingSecret` instead (Terraform creates it).
+secrets:
+  existingSecret: ""
+  jwtSecret: ""
+  postgresPassword: ""
+
+postgres:
+  enabled: true
+  image: postgres:16-alpine
+  database: job_tracker
+  user: job_tracker
+  storage: 1Gi
+  resources:
+    requests: { cpu: 100m, memory: 128Mi }
+    limits: { cpu: 500m, memory: 512Mi }
+
+migrations:
+  enabled: true
+
+ingress:
+  enabled: true
+  className: traefik
+  # *.localtest.me always resolves to 127.0.0.1, so no hosts-file edit is needed.
+  host: cjt.localtest.me

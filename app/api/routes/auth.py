@@ -3,13 +3,16 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
+from app.core.rate_limit import limit_auth_requests
 from app.core.security import create_access_token
 from app.db.session import get_db
 from app.schemas.auth import LoginRequest, Token, UserCreate
 from app.schemas.user import UserRead
 from app.services.auth_service import authenticate_user, create_user, get_user_by_email
 
-router = APIRouter(prefix="/auth", tags=["auth"])
+router = APIRouter(
+    prefix="/auth", tags=["auth"], dependencies=[Depends(limit_auth_requests)]
+)
 
 
 @router.post("/register", response_model=UserRead, status_code=status.HTTP_201_CREATED)

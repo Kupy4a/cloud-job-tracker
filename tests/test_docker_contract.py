@@ -25,3 +25,15 @@ def test_docker_compose_has_api_service_wired_to_postgres():
     assert "JWT_SECRET: local-dev-secret-change-me" in compose
     assert '"8080:8080"' in compose
     assert "condition: service_healthy" in compose
+
+
+def test_dockerfile_uses_port_from_cloud_run_environment():
+    content = (ROOT / "Dockerfile").read_text()
+
+    assert "${PORT:-8080}" in content
+
+
+def test_dockerfile_runs_as_numeric_non_root_user():
+    content = (ROOT / "Dockerfile").read_text()
+
+    assert "USER 10001" in content

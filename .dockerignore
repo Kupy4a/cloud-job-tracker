@@ -12,3 +12,6 @@ __pycache__
 htmlcov
 docs
 README.local.md
+
+# Frontend is deployed separately (Vercel)
+web/

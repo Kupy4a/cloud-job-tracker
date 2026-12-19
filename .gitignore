@@ -28,3 +28,11 @@ dist/
 .vscode/
 .idea/
 .DS_Store
+
+# Terraform: local state holds generated secrets — never commit it. The lock file is committed.
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+# kubeconfig the kind provider writes next to the cluster root (holds client keys).
+infra/cluster/*-config

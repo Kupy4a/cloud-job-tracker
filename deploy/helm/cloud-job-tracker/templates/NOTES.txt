@@ -1,0 +1,5 @@
+Cloud Job Tracker is installed as release "{{ .Release.Name }}".
+{{- if .Values.ingress.enabled }}
+API:  http://{{ .Values.ingress.host }}:8088/health   (docs: /docs)
+{{- end }}
+Pods: kubectl -n {{ .Release.Namespace }} get pods -l app.kubernetes.io/instance={{ .Release.Name }}

@@ -6,6 +6,7 @@ from app.api.routes.auth import router as auth_router
 from app.api.routes.health import router as health_router
 from app.api.routes.stats import router as stats_router
 from app.api.routes.users import router as users_router
+from app.core.config import get_settings
 
 app = FastAPI(
     title="Cloud Job Tracker API",
@@ -15,14 +16,7 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://127.0.0.1:5173",
-        "http://127.0.0.1:5174",
-        "http://127.0.0.1:5180",
-        "http://localhost:5173",
-        "http://localhost:5174",
-        "http://localhost:5180",
-    ],
+    allow_origins=get_settings().cors_origin_list,
     allow_methods=["*"],
     allow_headers=["*"],
 )
